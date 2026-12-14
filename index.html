@@ -927,11 +927,11 @@ function buildReport(features) {
   // Caveats
   L.push(head('How to read this'));
   L.push('Bands: dark is up to 5 lux, dim is over 5 to 15, adequate is over 15 to 30, well lit is above 30.');
-  L.push('Lux figures are estimates measured through a phone camera, not a calibrated photometer. Since November 4, 2026, both apps adjust their lux to match a handheld light meter, after a tester compared 19 readings with one: unchanged at 8 lux or less, about 2.4 times lower at 40 lux and above. Readings from earlier versions get the same adjustment here. Even so, expect a reading to differ from a meter by about 1.5 times either way.');
+  L.push('Lux figures are estimates measured through a phone camera, not a calibrated photometer. Since December 14, 2026, both apps adjust their lux to match a handheld light meter, after a tester compared 19 readings with one: unchanged at 8 lux or less, about 2.4 times lower at 40 lux and above. Readings from earlier versions get the same adjustment here, except those from the first Android version (before October 23, 2026), which are shown as recorded. Even so, expect a reading to differ from a meter by about 1.5 times either way.');
   L.push('Readings are crowdsourced, so they show where somebody chose to measure, not where New York City is darkest. Coverage is uneven by design.');
   L.push('Walk-survey entries report the darkest sample along a walked stretch, not a single point.');
   L.push('Readings from the web version are left out. It was retired on October 30, 2026: it estimated lux from the brightness of camera pixels through a fitted curve and was far less accurate than the iPhone and Android apps, which compute it from the exposure settings the camera reports.');
-  L.push('Android readings from versions before October 23, 2026, read about half as high as the iPhone; later versions are adjusted to match it.');
+  L.push('Android readings from versions before October 23, 2026, can read about a third low on dark streets; later versions are adjusted to match the iPhone.');
   L.push('Readings submitted before October 8, 2026, were assigned an app from the device signature the readings API stored with each one.');
   L.push('Times are recorded by the readings API in UTC and shown here in this computer\'s time zone.');
   return L.join('\n');
@@ -1312,7 +1312,7 @@ function renderTracker() {
     + 'Places are groups of measurements within about 45 meters of each other, named for the nearest address a reading recorded. '
     + 'They show where people chose to measure, not every dark block in the city. '
     + 'Lux comes from phone cameras, adjusted to match a handheld light meter, and Android readings are also adjusted to match the iPhone'
-    + (oldN ? `; ${oldN} measurement${oldN === 1 ? '' : 's'} here came from an older Android version that reads about half as high, so places that lean on them may look darker than they are.` : '.')
+    + (oldN ? `; ${oldN} measurement${oldN === 1 ? '' : 's'} here came from an older Android version that reads about a third low on dark streets, so places that lean on them may look darker than they are.` : '.')
     + (state.webHidden ? ` ${state.webHidden} reading${state.webHidden === 1 ? '' : 's'} from the retired web version, which was far less accurate, are left off the map.` : '')
     + ' The band filter above does not apply here; the app and time filters do.</p></div></div>';
 
